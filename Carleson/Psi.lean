@@ -82,7 +82,7 @@ lemma ψ_formula₃ {x : ℝ} (hx : 1 / 4 ≤ x ∧ x ≤ 1 / 2) : ψ D x = 2 - 
   have ineq₂ : 2 - 4 * x ≥ 0 := by linarith
   rw [ψ, min_eq_right ineq₀, min_eq_right ineq₁, max_eq_right ineq₂]
 
-lemma ψ_formula₄ {x : ℝ} (hx : x ≥ 1 / 2) : ψ D x = 0 :=
+lemma ψ_formula₄ {x : ℝ} (hx : 1 / 2 ≤ x) : ψ D x = 0 :=
   max_eq_left <| (min_le_right _ _).trans <| (min_le_right _ _).trans (by linarith)
 ---------------------------------------------
 
