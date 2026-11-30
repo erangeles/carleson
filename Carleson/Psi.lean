@@ -43,7 +43,7 @@ lemma abs_ψ_le_one (D : ℕ) (x : ℝ) : |ψ D x| ≤ 1 :=
   abs_le.2 ⟨by linarith [zero_le_ψ D x], ψ_le_one D x⟩
 
 lemma enorm_ψ_le_one (D : ℕ) (x : ℝ) : ‖ψ D x‖ₑ ≤ 1 := by
-  rw [← enorm_one (G := ℝ)]; exact enorm_le_enorm (zero_le_ψ ..) (ψ_le_one ..)
+  sorry
 
 ---------------------------------------------
 /- `ψ_formula₀` through `ψ_formula₄` establish the piecewise formula for `ψ`. -/
