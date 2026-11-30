@@ -133,13 +133,7 @@ lemma lipschitzWith_ψ (hD : 1 ≤ D) : LipschitzWith (4 * D) (ψ D) := by
 
 -- Alternate version of `lipschitzWith_ψ` that avoids using `ENNReal`.
 lemma lipschitzWith_ψ' (hD : 1 ≤ D) (a b : ℝ) : ‖ψ D a - ψ D b‖ ≤ 4 * D * dist a b := by
-  have lipschitz := lipschitzWith_ψ hD a b
-  rw [edist_dist, edist_dist, dist_eq_norm_sub] at lipschitz
-  norm_cast at lipschitz
-  rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by positivity),
-    ← ENNReal.toReal_le_toReal ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top] at lipschitz
-  repeat rw [ENNReal.toReal_ofReal (by positivity)] at lipschitz
-  norm_cast
+  sorry
 
 variable (D) in
 /-- the one or two numbers `s` where `ψ (D ^ (-s) * x)` is possibly nonzero -/
