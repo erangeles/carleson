@@ -39,8 +39,9 @@ lemma zero_le_ψ (D : ℕ) (x : ℝ) : 0 ≤ ψ D x :=
 lemma ψ_le_one (D : ℕ) (x : ℝ) : ψ D x ≤ 1 :=
   max_le (one_pos.le) (min_le_left 1 _)
 
-lemma abs_ψ_le_one (D : ℕ) (x : ℝ) : |ψ D x| ≤ 1 :=
-  abs_le.2 ⟨by linarith [zero_le_ψ D x], ψ_le_one D x⟩
+lemma abs_ψ_le_one (D : ℕ) (x : ℝ) : |ψ D x| ≤ 1 := by
+  rw [abs_of_nonneg (zero_le_ψ D x)]
+  exact ψ_le_one D x
 
 lemma enorm_ψ_le_one (D : ℕ) (x : ℝ) : ‖ψ D x‖ₑ ≤ 1 := by
   rw [← enorm_one (G := ℝ)]; exact enorm_le_enorm (zero_le_ψ ..) (ψ_le_one ..)
