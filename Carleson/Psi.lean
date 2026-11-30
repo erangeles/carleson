@@ -86,7 +86,7 @@ lemma ψ_formula₄ {x : ℝ} (hx : x ≥ 1 / 2) : ψ D x = 0 :=
   max_eq_left <| (min_le_right _ _).trans <| (min_le_right _ _).trans (by linarith)
 ---------------------------------------------
 
-lemma psi_zero : ψ D 0 = 0 := ψ_formula₀ (by positivity)
+lemma psi_zero : ψ D 0 = 1 := ψ_formula₀ (by positivity)
 
 lemma continuous_ψ : Continuous (ψ D) := by
   unfold ψ; fun_prop
